@@ -570,6 +570,14 @@ export const guides = [
       "Autorización, alcance, entorno de pruebas, cuentas por rol y lista de comprobación por fases para que la auditoría encuentre más y cueste menos.",
     published: "2026-10-25",
   },
+  {
+    slug: "cadena-de-suministro-equipos-desarrollo",
+    title: "Cómo comprobar si tu equipo de desarrollo está expuesto a un ataque a la cadena de suministro",
+    short: "Cadena de suministro en equipos de desarrollo",
+    description:
+      "Qué mirar en los portátiles de desarrollo cuando se publica un paquete comprometido, cómo hacerlo con una herramienta abierta de solo lectura y qué obtuve al probarla.",
+    published: "2026-12-08",
+  },
 ];
 
 // Investigación propia: estudios con datos reales y metodología publicada (/investigacion/<slug>).

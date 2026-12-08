@@ -7,6 +7,7 @@ import { JsonLd, Shell } from "../../_site/Shell";
 import { display, focus, muted, wrap } from "../../_site/ui";
 import { ApiAuditGuide } from "../_content/auditoria-api";
 import { WebAuditGuide } from "../_content/auditoria-web";
+import { SupplyChainGuide } from "../_content/cadena-suministro";
 import { PrepareGuide } from "../_content/preparar";
 
 // Contenido de cada guía (su metadato vive en guides de app/_site/content.ts).
@@ -14,6 +15,7 @@ const bodies: Record<string, ComponentType> = {
   "que-incluye-una-auditoria-de-seguridad-web": WebAuditGuide,
   "que-incluye-una-auditoria-de-seguridad-de-apis": ApiAuditGuide,
   "como-preparar-tu-web-para-una-auditoria-de-seguridad": PrepareGuide,
+  "cadena-de-suministro-equipos-desarrollo": SupplyChainGuide,
 };
 
 // Guías: contenido de referencia para quien está comparando proveedores. Sin cifras de mercado
