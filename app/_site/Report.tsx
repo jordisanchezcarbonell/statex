@@ -1,5 +1,6 @@
 import { report as r, type Severity } from "./content";
 import { BrandMark } from "./identities/BrandMark";
+import { Evidence } from "./Evidence";
 import { focus, muted, type IdentityKey } from "./ui";
 
 // Informe de demostración: una hoja de papel marfil sobre la obsidiana. Es contenido real (texto
@@ -133,13 +134,7 @@ export function Report({ identity }: { identity?: IdentityKey } = {}) {
           <h4 id="h-informe-detalle" className={label}>{r.doc.detailLabel} · {lead.id}</h4>
           <p className="m-0 mt-3 text-[1.15rem] font-semibold leading-[1.3]">{lead.title}</p>
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2">
-            <figure className="m-0">
-              <figcaption className="text-[13px] text-(--h-stone)">{r.doc.evidenceLabel}</figcaption>
-              {/* Desplazable en horizontal: enfocable para poder recorrerlo con teclado. */}
-              <pre tabIndex={0} role="region" aria-label={r.doc.evidenceLabel} className={`m-0 mt-2 overflow-x-auto bg-(--h-ink) p-4 font-mono text-[13px] leading-[1.7] text-(--h-ivory) ${focus} focus-visible:outline-(--h-ink)`}>
-                {lead.evidence?.join("\n")}
-              </pre>
-            </figure>
+            <Evidence lines={lead.evidence ?? []} annotations={lead.annotations} label={r.doc.evidenceLabel} />
             <dl className="m-0 grid content-start gap-5">
               <div>
                 <dt className="text-[13px] text-(--h-stone)">{r.doc.impactLabel}</dt>

@@ -324,6 +324,8 @@ export const method = {
     { name: "Corrijo", text: "Implemento las medidas necesarias con tu equipo, o te entrego la corrección lista para tu stack.", record: "Plan de corrección y cambios aplicados" },
     { name: "Verifico", text: "Vuelvo a probar las correcciones de los fallos críticos y altos para confirmar que están cerrados y que no abren otro problema.", record: "Retest de críticos y altos durante 6 meses" },
   ],
+  // Contador del escenario del método: el retest dura lo mismo que dice la fase Verifico.
+  retest: { label: "Retest de críticos y altos", months: 6, unit: "meses" },
   rule: "Ninguna prueba activa empieza sin un plan de pruebas firmado. Las que puedan afectar al servicio se hacen en la ventana horaria que acordemos y, si algo se desvía de lo previsto, paro y te llamo.",
 };
 
@@ -386,6 +388,12 @@ export const report = {
         "Authorization: Bearer <sesión de la cuenta A>",
         "",
         "200 OK · factura de la cuenta B",
+      ],
+      // Anotaciones sobre la evidencia: cada una marca un fragmento literal de las líneas de arriba.
+      annotations: [
+        { match: "10482", label: "Identificador de otra cuenta" },
+        { match: "<sesión de la cuenta A>", label: "Sesión de la cuenta A" },
+        { match: "200 OK · factura de la cuenta B", label: "Devuelve datos de la cuenta B" },
       ],
     },
     { id: "SX-02", title: "Un usuario sin rol de administración puede invitar administradores", target: "POST /api/v1/team/invite", severity: "Alta" as Severity, priority: "Inmediata" },
