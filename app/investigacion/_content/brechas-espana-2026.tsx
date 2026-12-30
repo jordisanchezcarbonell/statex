@@ -109,7 +109,7 @@ export function BreachesAnalysis() {
           <p>De ahí salen dos conclusiones prácticas:</p>
           <ul>
             <li><strong>Una contraseña larga no basta.</strong> El programa la copia ya escrita. En la organización típica del informe, el 60 % de las claves de empleados robadas eran fuertes.</li>
-            <li><strong>Cambiar la contraseña tampoco basta.</strong> Estos programas también copian sesiones abiertas. Hay que limpiar el equipo, cambiar la clave y cerrar todas las sesiones, en ese orden.</li>
+            <li><strong>Cambiar la contraseña tampoco basta.</strong> Estos programas también copian sesiones abiertas. Hay que aislar el equipo, cambiar la clave desde otro que esté limpio y cerrar todas las sesiones.</li>
           </ul>
           <p>Que circulen claves de una organización no demuestra que la hayan atacado ni que se proteja mal. El propio informe lo advierte. También conviene saber que Lobera vende un servicio de vigilancia de credenciales.</p>
         </Section>
@@ -122,7 +122,7 @@ export function BreachesAnalysis() {
         <Section id="g-bre-hacer" title="Qué haría esta semana">
           <ol>
             <li><strong>Activar un segundo factor resistente al phishing</strong> (passkeys o llaves de seguridad) en el correo, el acceso único, el repositorio de código, la nube y los paneles de administración. Empieza por las cuentas con más permisos.</li>
-            <li><strong>Buscar tu dominio en filtraciones conocidas.</strong> <a href="https://haveibeenpwned.com/DomainSearch" className={focus}>Have I Been Pwned</a> permite hacerlo si demuestras que el dominio es tuyo.</li>
+            <li><strong>Buscar tu dominio en filtraciones conocidas.</strong> <a href="https://haveibeenpwned.com/DomainSearch" className={focus}>Have I Been Pwned</a> permite hacerlo si demuestras que el dominio es tuyo. En esta guía explico <Link href="/guias/como-saber-si-los-datos-de-tu-empresa-se-han-filtrado" className={focus}>cómo saber si los datos de tu empresa se han filtrado</Link> y qué hacer si aparecen.</li>
             <li><strong>Revisar quién puede entrar.</strong> Elimina las cuentas de antiguos empleados y proveedores, y sustituye las compartidas por cuentas individuales.</li>
             <li><strong>Cambiar los secretos que no caducan:</strong> claves de API, tokens de despliegue y credenciales de integraciones. Limita los permisos de cada uno.</li>
             <li><strong>Borrar los datos que ya no necesitas.</strong> Copias antiguas, exportaciones y clientes de hace años. Lo que no guardas no se puede filtrar.</li>

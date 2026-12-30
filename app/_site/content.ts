@@ -578,6 +578,14 @@ export const guides = [
       "Qué mirar en los portátiles de desarrollo cuando se publica un paquete comprometido, cómo hacerlo con una herramienta abierta de solo lectura y qué obtuve al probarla.",
     published: "2026-12-08",
   },
+  {
+    slug: "como-saber-si-los-datos-de-tu-empresa-se-han-filtrado",
+    title: "Cómo saber si los datos de tu empresa se han filtrado y qué hacer",
+    short: "Datos de empresa filtrados: qué hacer",
+    description:
+      "Dónde comprobar si han aparecido correos o claves de tu empresa, cómo interpretar el resultado y qué pasos seguir, sin descargar datos robados.",
+    published: "2026-12-30",
+  },
 ];
 
 // Investigación propia: estudios con datos reales y metodología publicada (/investigacion/<slug>).

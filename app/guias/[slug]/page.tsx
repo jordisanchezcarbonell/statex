@@ -8,6 +8,7 @@ import { display, focus, muted, wrap } from "../../_site/ui";
 import { ApiAuditGuide } from "../_content/auditoria-api";
 import { WebAuditGuide } from "../_content/auditoria-web";
 import { SupplyChainGuide } from "../_content/cadena-suministro";
+import { LeakedDataGuide } from "../_content/datos-filtrados";
 import { PrepareGuide } from "../_content/preparar";
 
 // Contenido de cada guía (su metadato vive en guides de app/_site/content.ts).
@@ -16,6 +17,23 @@ const bodies: Record<string, ComponentType> = {
   "que-incluye-una-auditoria-de-seguridad-de-apis": ApiAuditGuide,
   "como-preparar-tu-web-para-una-auditoria-de-seguridad": PrepareGuide,
   "cadena-de-suministro-equipos-desarrollo": SupplyChainGuide,
+  "como-saber-si-los-datos-de-tu-empresa-se-han-filtrado": LeakedDataGuide,
+};
+
+// Recuadro final: por defecto habla de presupuestar una auditoría; aquí van las guías que necesitan otro.
+const defaultCta = {
+  title: "¿Quieres saber cuánto costaría la tuya?",
+  text: "Cuéntame qué aplicación quieres revisar y te envío una propuesta cerrada en 48 horas laborables. También puedes ver el detalle de la",
+  href: "/servicios/auditoria-seguridad-web-api",
+  label: "auditoría de seguridad web y APIs",
+};
+const ctas: Record<string, typeof defaultCta> = {
+  "como-saber-si-los-datos-de-tu-empresa-se-han-filtrado": {
+    title: "¿Quieres saber qué se ve de tu empresa desde fuera?",
+    text: "Cuéntame qué dominios tienes y te envío una propuesta cerrada en 48 horas laborables. También puedes ver el detalle de la",
+    href: "/servicios/evaluacion-exposicion-externa",
+    label: "evaluación de exposición externa",
+  },
 };
 
 // Guías: contenido de referencia para quien está comparando proveedores. Sin cifras de mercado
@@ -51,6 +69,7 @@ export default async function GuidePage({ params }: Props) {
   const g = guides.find((x) => x.slug === slug);
   const Body = g && bodies[g.slug];
   if (!g || !Body) notFound();
+  const cta = ctas[g.slug] ?? defaultCta;
   const url = `${site.url}/guias/${g.slug}`;
   const authors = team.founders.map((f) => f.name).join(" y ");
   const date = new Date(`${g.published}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
@@ -100,9 +119,9 @@ export default async function GuidePage({ params }: Props) {
 
           <aside aria-labelledby="h-guia-cta" className="mt-20 grid gap-6 bg-(--h-graphite) p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="lg:col-span-8">
-              <h2 id="h-guia-cta" className="m-0 text-[1.35rem] font-semibold">¿Quieres saber cuánto costaría la tuya?</h2>
+              <h2 id="h-guia-cta" className="m-0 text-[1.35rem] font-semibold">{cta.title}</h2>
               <p className={`m-0 mt-3 max-w-[60ch] leading-[1.6] ${muted}`}>
-                Cuéntame qué aplicación quieres revisar y te envío una propuesta cerrada en 48 horas laborables. También puedes ver el detalle de la <Link href="/servicios/auditoria-seguridad-web-api" className={`underline underline-offset-4 hover:text-(--h-ivory) ${focus}`}>auditoría de seguridad web y APIs</Link>.
+                {cta.text} <Link href={cta.href} className={`underline underline-offset-4 hover:text-(--h-ivory) ${focus}`}>{cta.label}</Link>.
               </p>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
