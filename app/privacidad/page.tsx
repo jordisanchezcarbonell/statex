@@ -43,6 +43,7 @@ export default function Privacidad() {
       <ul>
         <li>Vercel, alojamiento de la web.</li>
         <li>Resend, envío del formulario por correo electrónico.</li>
+        <li>DonDominio (Soluciones Corporativas IP, SL), correo de contacto con dominio propio.</li>
         <li>Google (Gmail), buzón donde recibo y respondo las solicitudes.</li>
       </ul>
       <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías que exige el RGPD. <Pending>[Por confirmar: garantías de transferencia de cada proveedor]</Pending></p>
