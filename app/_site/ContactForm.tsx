@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { sendContact, type ContactState } from "../actions/contact";
-import { brand, contactForm as t } from "./content";
+import { brand, company, contactForm as t } from "./content";
 import { caps, focus } from "./ui";
 import { readContact, validateContact, type FieldErrors } from "./validate";
 
@@ -29,11 +29,11 @@ export function OfferLink({ interest, children, className = "" }: { interest: st
   );
 }
 
-const messages: Partial<Record<ContactState["status"], { text: string; tone: "error" | "neutral" }>> = {
+const messages: Partial<Record<ContactState["status"], { text: string; tone: "error" | "neutral"; email?: boolean }>> = {
   invalid: { text: t.invalid, tone: "error" },
-  error: { text: t.error, tone: "error" },
+  error: { text: t.error, tone: "error", email: true },
   "rate-limited": { text: t.rateLimited, tone: "neutral" },
-  "not-configured": { text: t.notConfigured, tone: "neutral" },
+  "not-configured": { text: t.notConfigured, tone: "neutral", email: true },
 };
 
 export function ContactForm({ defaultService = t.serviceOptions[0].value, brandName = brand.name }: { defaultService?: string; brandName?: string }) {
@@ -124,6 +124,9 @@ export function ContactForm({ defaultService = t.serviceOptions[0].value, brandN
           className={`m-0 mt-6 border-l-2 py-1 pl-4 outline-none ${notice.tone === "error" ? "border-(--h-red-text) text-(--h-red-text)" : "border-(--h-titanium) text-(--h-ivory)/85"}`}
         >
           {notice.text}
+          {notice.email && company.email && (
+            <> <a href={`mailto:${company.email}`} className={`underline underline-offset-4 ${focus}`}>{company.email}</a>.</>
+          )}
         </p>
       )}
 

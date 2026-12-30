@@ -538,8 +538,8 @@ export const contactForm = {
   sending: "Enviando…",
   success: "Solicitud recibida. Te responderé personalmente por email.",
   invalid: "Revisa los campos marcados.",
-  error: "No he podido enviar tu solicitud. Inténtalo de nuevo en unos minutos.",
-  notConfigured: "El formulario todavía no está activo y tu solicitud no se ha enviado. Inténtalo más tarde.",
+  error: "No he podido enviar tu solicitud. Inténtalo de nuevo en unos minutos o escríbeme a",
+  notConfigured: "El formulario no está disponible ahora mismo y tu solicitud no se ha enviado. Escríbeme a",
   rateLimited: "Has enviado varias solicitudes seguidas. Espera unos minutos y vuelve a intentarlo.",
 };
 
