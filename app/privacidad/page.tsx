@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Política de privacidad" };
 // Información del art. 13 RGPD para el formulario de contacto. Borrador: revisar antes de publicar.
 export default function Privacidad() {
   return (
-    <LegalPage title="Política de privacidad" updated="25 de octubre de 2026">
+    <LegalPage title="Política de privacidad" updated="30 de diciembre de 2026">
       <p>Esta web solo recoge datos personales cuando me escribes a través del formulario de contacto o por correo. No usa analítica, publicidad ni seguimiento.</p>
 
       <h2>Responsable del tratamiento</h2>
@@ -43,8 +43,7 @@ export default function Privacidad() {
       <ul>
         <li>Vercel, alojamiento de la web.</li>
         <li>Resend, envío del formulario por correo electrónico.</li>
-        <li>DonDominio (Soluciones Corporativas IP, SL), correo de contacto con dominio propio.</li>
-        <li>Google (Gmail), buzón donde recibo y respondo las solicitudes.</li>
+        <li>DonDominio (Soluciones Corporativas IP, SL), buzón de correo donde recibo y respondo las solicitudes.</li>
       </ul>
       <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías que exige el RGPD. <Pending>[Por confirmar: garantías de transferencia de cada proveedor]</Pending></p>
 
