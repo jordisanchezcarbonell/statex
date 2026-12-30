@@ -10,7 +10,7 @@ Actualizado: 2026-10-26.
 
 | Pendiente | Dónde se rellena | Efecto mientras falte |
 |---|---|---|
-| Buzón real del formulario (`RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` con dominio verificado) | Variables de entorno en Vercel (ver `.env.example`) | El formulario dice "todavía no está activo" y no envía nada |
+| ~~Buzón real del formulario~~ | Hecho (2026-12-30): dominio `statex.jordisanchezweb.es` verificado en Resend; `RESEND_API_KEY` y `CONTACT_TO` en Vercel; remitente por defecto en `app/actions/contact.ts` | — |
 | ~~Correo corporativo~~ | Hecho (2026-12-30): `jordi@jordisanchezweb.es` (DonDominio) en `company.email`. Activa el pie, las páginas legales y `/.well-known/security.txt`. | — |
 | Titular persona física (nombre, NIF, domicilio en Barcelona): decidir cuál de los dos hermanos es el titular hasta crear sociedad | `company` en `app/_site/content.ts` (`kind: "persona-fisica"`) | Aviso legal y privacidad incompletos (obligatorio LSSI art. 10 y RGPD art. 13). No se muestra en la home, solo en las páginas legales |
 | Revisión de una gestoría o un abogado de las páginas legales (ya adaptadas a persona física, fuero en Barcelona y conservación de 12 meses) | `app/aviso-legal`, `app/privacidad`, `app/cookies` | Borradores razonables, no revisados por un profesional |

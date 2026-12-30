@@ -14,7 +14,7 @@ import { verifyContactToken } from "../_site/contactToken";
 //   almacén externo (ver docs/pendientes.md).
 // - Envía con la API REST de Resend. Si faltan las variables de entorno devuelve "not-configured"
 //   para que la web lo diga claramente: nunca se muestra éxito si no se ha enviado.
-//   Variables: RESEND_API_KEY, CONTACT_TO, CONTACT_FROM (ver .env.example).
+//   Variables: RESEND_API_KEY y CONTACT_TO; CONTACT_FROM es opcional (ver .env.example).
 
 export type ContactState = {
   status: "idle" | "ok" | "invalid" | "error" | "not-configured" | "rate-limited";
@@ -22,6 +22,9 @@ export type ContactState = {
   // Valores enviados: React 19 vacía el formulario tras la acción; con esto se repueblan si hay error.
   values?: ContactValues;
 };
+
+// Remitente público, con el dominio verificado en Resend (2026-12-30).
+const DEFAULT_FROM = "StateX <formulario@statex.jordisanchezweb.es>";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -64,8 +67,8 @@ export async function sendContact(_prev: ContactState, data: FormData): Promise<
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;
-  const from = process.env.CONTACT_FROM;
-  if (!key || !to || !from) return { status: "not-configured", values };
+  const from = process.env.CONTACT_FROM || DEFAULT_FROM;
+  if (!key || !to) return { status: "not-configured", values };
 
   const service = contactForm.serviceOptions.find((o) => o.value === values.service)?.label ?? values.service;
   const text = [
