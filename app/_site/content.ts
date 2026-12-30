@@ -581,9 +581,21 @@ export const guides = [
 ];
 
 // Investigación propia: estudios con datos reales y metodología publicada (/investigacion/<slug>).
-export const studies = [
+type Study = { slug: string; kind: "Estudio" | "Análisis"; title: string; short: string; description: string; published: string; pdf?: string };
+
+export const studies: Study[] = [
+  {
+    slug: "brechas-de-datos-espana-2026",
+    kind: "Análisis",
+    title: "Brechas de datos en España en 2026: qué dicen las cifras y qué hacer",
+    short: "Brechas de datos en España (2026)",
+    description:
+      "Las notificaciones de brechas se han triplicado en 2026. Cruzo los datos de la AEPD, brechas.es y Lobera: qué mide cada fuente, cómo entran y qué hacer esta semana.",
+    published: "2026-12-30",
+  },
   {
     slug: "cabeceras-de-seguridad-2026",
+    kind: "Estudio",
     title: "La seguridad que no se ve: cabeceras de seguridad en 381 webs de agencias y empresas digitales",
     short: "Cabeceras de seguridad en 381 webs (2026)",
     description:

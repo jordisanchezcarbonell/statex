@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const items = [
   ...researchArticles.map((a) => ({ ...a, date: a.experimentDate, dateLabel: "Experimento: " })),
   ...studies.map((s) => ({ ...s, path: `/investigacion/${s.slug}`, date: s.published, dateLabel: "" })),
-];
+].sort((a, b) => b.date.localeCompare(a.date));
 
 export default function ResearchIndex() {
   return (
@@ -24,7 +24,7 @@ export default function ResearchIndex() {
           <h1 id="h-investigacion" className={`${display} m-0 max-w-[18ch] text-[clamp(2.2rem,5.6vw,5rem)]`}>Investigación</h1>
           <span aria-hidden="true" className="mt-10 block h-0.5 w-24 bg-(--h-red)" />
           <p className="m-0 mt-10 max-w-[56ch] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.55] text-(--h-ivory)/85">
-            Estudios con datos agregados y casos sintéticos de laboratorio. Metodología, resultados y límites explícitos.
+            Estudios con datos agregados, análisis de fuentes públicas y casos sintéticos de laboratorio. Metodología, resultados y límites explícitos.
           </p>
           <ul className="m-0 mt-14 grid max-w-[68rem] list-none gap-0 p-0">
             {items.map((s) => (

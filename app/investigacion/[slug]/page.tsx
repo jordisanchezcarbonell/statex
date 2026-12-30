@@ -5,11 +5,13 @@ import type { ComponentType } from "react";
 import { brand, site, studies, team } from "../../_site/content";
 import { JsonLd, Shell } from "../../_site/Shell";
 import { display, focus, muted, wrap } from "../../_site/ui";
+import { BreachesAnalysis } from "../_content/brechas-espana-2026";
 import { HeadersStudy } from "../_content/cabeceras-2026";
 
-// Estudios propios: datos reales, metodología publicada y resultados solo agregados.
+// Estudios propios (datos reales, metodología publicada, resultados solo agregados) y análisis de fuentes públicas.
 // Su metadato vive en studies de app/_site/content.ts.
 const bodies: Record<string, ComponentType> = {
+  "brechas-de-datos-espana-2026": BreachesAnalysis,
   "cabeceras-de-seguridad-2026": HeadersStudy,
 };
 
@@ -46,7 +48,7 @@ export default async function StudyPage({ params }: Props) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "Report",
+      "@type": s.kind === "Estudio" ? "Report" : "Article",
       headline: s.title,
       description: s.description,
       url,
@@ -78,7 +80,7 @@ export default async function StudyPage({ params }: Props) {
               <li aria-current="page" className="text-(--h-ivory)/85">{s.short}</li>
             </ol>
           </nav>
-          <p className={`m-0 mt-10 text-[14px] ${muted}`}>Estudio</p>
+          <p className={`m-0 mt-10 text-[14px] ${muted}`}>{s.kind}</p>
           <h1 id="h-estudio" className={`${display} m-0 mt-3 max-w-[22ch] text-[clamp(2rem,4.8vw,4rem)]`}>{s.title}</h1>
           <span aria-hidden="true" className="mt-10 block h-0.5 w-24 bg-(--h-red)" />
           <p className={`m-0 mt-8 text-[14px] ${muted}`}>
